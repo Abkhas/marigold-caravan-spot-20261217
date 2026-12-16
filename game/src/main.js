@@ -3,7 +3,7 @@
 // seeded catalogue; every counter is computed from generator data.
 import {
   OBJECTS, MEDDLES, PLATES, DIFFERENCES, KINDS, PER_PLATE, COLS, ROWS,
-  makePlate, kindCensus,
+  makePlate, kindCensus, stopName,
 } from "./catalogue.js";
 import { drawObject, drawBackdrop } from "./scene.js";
 import {
@@ -139,7 +139,7 @@ function bottomBar() {
   ctx.fillStyle = RUST; ctx.fillRect(0, 596, W, 44);
   text(`verifier: ${fmt(PLATES)} plates · ${fmt(DIFFERENCES)} differences · ` +
     `${KINDS} kinds · ${PER_PLATE}/plate · unique signatures · 0 fillers · ` +
-    `stop ${plate.stop} · festival day ${plate.festDay} · bell hour ${plate.bellHour}`,
+    `${stopName(plate.stop)} · festival day ${plate.festDay} · bell hour ${plate.bellHour}`,
     512, 618, 14.5, "#ffffff", "center", 700);
   if (state.message) {
     panel(312, 452, 400, 40, "#fff3c4", RED, 10);

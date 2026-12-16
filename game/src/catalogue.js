@@ -37,6 +37,38 @@ export const MEDDLES = [
   { id: "patterned",  name: "pattern-swapped", rule: "stripes become dots" },
 ];
 export const STOPS = 24, FEST_DAYS = 11, BELL_HOURS = 12;
+// The twenty-four named halts of the caravan road, west to east.
+// Every plate belongs to exactly one halt, and the hunt footer
+// names it, so a player can say where a plate was painted.
+export const STOP_NAMES = [
+  "Amber Gate",
+  "Bazaar of Bells",
+  "Cistern Row",
+  "Date-Palm Court",
+  "Ember Market",
+  "Fig-Tree Halt",
+  "Golden Dune",
+  "Henna Quarter",
+  "Ivory Well",
+  "Jackal Crossing",
+  "Kite Field",
+  "Lantern Arcade",
+  "Marigold Steps",
+  "Nomad Circle",
+  "Oasis Terrace",
+  "Peacock Yard",
+  "Quilt Bazaar",
+  "Rosewater Lane",
+  "Saffron Square",
+  "Tea-House Bend",
+  "Umber Arch",
+  "Velvet Dune",
+  "Windmill Rise",
+  "Yellow Tent Row",
+];
+export function stopName(stop) {
+  return STOP_NAMES[(stop - 1) % STOP_NAMES.length];
+}
 export const PLATES = STOPS * FEST_DAYS * BELL_HOURS; // 3,168
 export const PER_PLATE = 14;
 export const DIFFERENCES = PLATES * PER_PLATE; // 44,352
